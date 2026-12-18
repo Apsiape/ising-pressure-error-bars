@@ -1,0 +1,96 @@
+\section{Uniform control of the diagonal determinant}\label{det}
+
+An entrywise estimate on the change of a Fourier coefficient would introduce a logarithm of the scale. We instead control the sum of squares of the changes. This handles all but the linear term of the log determinant. For that term the unit modulus of the two symbols gives a cancellation over \emph{all} Fourier modes.
+
+\begin{prop}[Thermal window]\label{toeplitz}
+For $N\ge1$, $K>0$, put $\eps=|1-\sinh^{-2}(2K)|$ and $z=N\eps$. If $z\le2^{-31}$ then
+\[
+          \half\le D_N(K)/D_N(\Kc)\le2,\qquad
+          \tfrac14 N^{-1/4}\le D_N(\Kc)\le N^{-1/4}.
+\]
+In particular~\eqref{diag} holds.
+\end{prop}
+
+\begin{proof}
+Use the Onsager diagonal Toeplitz formula in Forrester, Perk, Trinh and Witte \cite[(2.5)--(2.9)]{FPTW}. With Fourier convention $e^{-ik\theta}$, the symbol is the unit phase of $1-\sinh^{-2}(2K)e^{-i\theta}$, retaining its winding on the high-temperature side. The critical coefficients are $\alpha_k=1/[\pi(k+1/2)]$. Write the matrix as $A+\Delta$ with
+\[
+ H_{ij}=\frac1{i-j+1/2},\qquad A=H/\pi,\qquad
+ \Delta_{ij}=d_{i-j},\qquad 0\le i,j<N ,
+\]
+where $d_k$ is the change in coefficient $k$.
+
+\paragraph{Critical product.}
+The Cauchy determinant, equivalently the diagonal product in McCoy and Maillard \cite[p.~5]{MM}, gives
+\[
+ D_N(\Kc)=(2/\pi)^N\prod_{j=1}^{N-1}(1-1/(4j^2))^{j-N}.
+\]
+By Wallis' product its negative natural logarithm is
+$\sum_{j\ge1}\min(j,N)[-\ln(1-1/(4j^2))]$.
+Use $x\le-\ln(1-x)\le x+x^2$ through $N$ and $4x/3$ as an upper bound in the tail, with $x=1/(4j^2)$. The sum lies between $(\ln N)/4$ and $(\ln N)/4+1/4+2/16+1/3$. The extra cost is below one, proving the critical bounds.
+
+\paragraph{Inverse and Fourier norms.}
+Define
+\[
+ c_i=4^{-i}\binom{2i}{i},\quad w_i=c_i c_{N-1-i},\quad
+ u_i=(i+1/2)w_i,\quad v_i=(N-i-1/2)w_i .
+\]
+For diagonal matrices $U=\operatorname{diag}(u_i)$, $V=\operatorname{diag}(v_i)$ we have
+\begin{equation}\label{inverse}
+                          A^{-1}=\pi V H^{\mathsf T} U .
+\end{equation}
+Indeed column $i$ of $H^{-1}$ consists of the residues $b_j$ of the rational function $\sum_j b_j/(t-j)$ taking values $\ind_{\ell=i}$ at $x_\ell=\ell+1/2$. With denominator $P(t)=\prod_j(t-j)$ the interpolating numerator is
+\[
+                 P(x_i)\prod_{\ell\ne i}\frac{t-x_\ell}{x_i-x_\ell}.
+\]
+Dividing its value at $j$ by $P'(j)$ gives $u_iv_j/(i-j+1/2)$, with its sign. The recurrence $c_{j+1}/c_j=(2j+1)/(2j+2)$ implies $c_j\le(j+1)^{-1/2}$ by induction.
+
+The symbols have modulus one and real Fourier coefficients. On $[-\pi,\pi]$ the phase difference in the complex plane has modulus at most $\min(2,\pi\eps/|\theta|)$, by the bound $2\eps/|1-e^{-i\theta}|$ for normalization. Integrating its square with measure $d\theta/(2\pi)$, split at $|\theta|=\pi\eps/2$. Parseval and compression of multiplication by the critical symbol now give
+\begin{equation}\label{parseval}
+ \|d\|_2^2\le4\eps,\qquad
+ \sum_{k\in\Z}\alpha_k d_k=-\half\|d\|_2^2,\qquad \|H\|_{\op}\le\pi .
+\end{equation}
+The middle identity follows by subtracting the squared norms of the two coefficient sequences. We may assume $\eps>0$.
+
+\paragraph{A weighted Hilbert--Schmidt estimate.}
+Let $R$ be diagonal with $R_i=((i+1)/(N-i))^{1/4}$. Conjugate $A^{-1}\Delta$ to
+\[
+ E=(VR)^{-1}A^{-1}\Delta(VR)=\pi B D,\quad
+ B=R^{-1}H^{\mathsf T}R,\quad D=R^{-1}U\Delta VR .
+\]
+Since $u_i\le R_i^2$ and $v_j\le R_j^{-2}$, we get $|D_{ij}|\le(R_i/R_j)|d_{i-j}|$. For $0\le k<N$,
+\[
+ \sum_{i-j=k}(R_i/R_j)^2
+ \le N\sum_{j=0}^{N-k-1}\frac1{\sqrt{(j+1)(N-k-j)}}\le4N .
+\]
+Split at the midpoint and sum $t^{-1/2}$ on each half. Negative offsets cost at most $N$, so $\|D\|_{\HS}\le4\sqrt z$ by~\eqref{parseval}.
+
+To bound $B$, for $i>j$ put $k=i-j$, $x={((i+1)/(j+1))^{1/4}}$ and $y={((N-j)/(N-i))^{1/4}}$. Expand $xy-1$ as $(x-1)+(y-1)+(x-1)(y-1)$. By factoring fourth powers,
+\[
+ \frac{x-1}{k}\le (i+1)^{-3/4}(j+1)^{-1/4}.
+\]
+Restricted to $i>j$ this kernel has norm at most four. Indeed Schur's test with weights $(i+1)^{-1/2}$ uses $\sum_{a=1}^i a^{-3/4}\le4i^{1/4}$ for rows and $\sum_{a>j+1}a^{-5/4}\le4(j+1)^{-1/4}$ for columns. The $y$ term is the reflected transpose. The product term divided by $k$ is at most $p_i p_j$ with $p_i=[(i+1)(N-i)]^{-1/4}$, using $k\le\sqrt{(i+1)(N-j)}$. Its norm is at most $\sum_i p_i^2\le4$. Thus $(R_i/R_j-1)/k$ on this triangle costs at most 12. The reciprocal ratio changes by no more, and the two half-integer denominators have magnitudes $k+1/2$ and $k-1/2$. The triangles of $B-H^{\mathsf T}$ therefore cost at most 12 and 24. In particular
+\begin{equation}\label{hs}
+        \|B\|_{\op}\le40,\qquad \|E\|_{\HS}\le640\sqrt z<1/64 .
+\end{equation}
+
+\paragraph{The linear term.}
+For each integer $k$ let $T_k=\sum_{i-j=k}u_i v_j$ and $K_k=\sum_{i-j=k}w_iw_j$, taking empty sums to be zero. We have $T_0\le N$, and for $0<k<N$,
+\[
+ T_k-T_{-k}=NkK_k,\qquad T_{-k}\le T_0,\qquad T_k\ge T_0-k .
+\]
+The difference follows by subtracting the two products of linear factors. For the inequalities, $u_i$ increases by the recurrence for $c_i$, $v_i=u_{N-1-i}$ decreases, and $u_iv_i\le1$. Thus $|T_{\pm k}-T_0|\le k+NkK_k$.
+
+Extend $w$ by zero. Since $w_i\le[(i+1)(N-i)]^{-1/2}$, splitting at the midpoint and summing $t^{-2/3}$ gives
+\[
+ \sum_i w_i^{4/3}\le6(2/(N+1))^{1/3}\le8N^{-1/3}.
+\]
+Young's convolution inequality gives $\|(K_k)\|_2\le\|w\|_{4/3}^2<24/\sqrt N$. On $|k|<N$ the sequence ${(T_k-T_0)/(k+1/2)}$ thus has norm at most $2(\sqrt{2N}+N\|(K_k)\|_2)<52\sqrt N$. On the complement its norm is at most $4\sqrt N$ by $\sum_{k\ge N}k^{-2}\le2/N$. Subtract $T_0$ on the full set of modes. Equations~\eqref{inverse} and~\eqref{parseval} yield
+\begin{align*}
+ |\tr E|&=\left|\pi\sum_{k\in\Z}\frac{T_k d_k}{k+1/2}\right|
+ \le 56\pi\sqrt N\,\|d\|_2+\frac{\pi^2 T_0}{2}\|d\|_2^2\\
+ &\le448\sqrt z+32z<1/64 .
+\end{align*}
+This use of the zero extension accounts for the Fourier tail of the cancellation.
+
+By~\eqref{hs} the real determinant of $I+tE$ stays positive from $t=0$ to $1$. For $j\ge2$, $|\tr E^j|\le\|E\|_{\HS}^2\|E\|_{\op}^{j-2}$. Thus the absolute log determinant is below $1/64+1/(64\cdot63)<\ln2$. Since $\det(I+E)=D_N(K)/D_N(\Kc)$, the proof is complete.
+\end{proof}

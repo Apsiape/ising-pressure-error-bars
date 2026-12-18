@@ -1,0 +1,75 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Error bars for the critical Ising pressure},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kc}{K_{\mathrm c}}
+\newcommand{\bc}{\beta_{\mathrm c}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\Cov}{Cov}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.5em}Error bars for the critical Ising pressure\\[.3em]\small A stopping rule on the square lattice and an exponent bound on the cubic lattice}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How far can we trust a fit to the critical Ising pressure? Physicists estimate exponents by fitting power laws, but the fit alone cannot say when to stop. For the nearest-neighbour square lattice we give an error bar after every halving of the field. Divide the negative base-two logarithm of the pressure rise per site by the number n of halvings from unit field. The result differs from 16/15 by at most 52/n. Some specially constructed magnets have noncomputable exponents. Here a magnet chosen independently of the answer comes with a stopping rule. The bound is loose. To guarantee an error of 0.01 we need 5,200 halvings even with exact data. The same estimate covers equal diagonal couplings in an explicit shrinking interval. For a fixed weak coupling the power follows conditionally from a bulk universality preprint, with the numerical threshold still open. On the cubic lattice we work directly in a uniform field and bound the magnetic exponent by 203 if it exists. Existence of the cubic index remains open, and the bounds are far too wide to certify the numerical estimate near 4.79.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[method]{How this work was done}).
+\par Archive and programs: \href{https://doi.org/10.5281/zenodo.25168137}{doi:10.5281/zenodo.25168137}. Theorems~A--D were first deposited there on 13~December~2026.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Ising model, critical isotherm, magnetic exponent, random currents, computability\par
+\noindent\textit{2020 MSC}\quad 82B20, 82B27, 60K35, 03D80\par}
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.34em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\input{pressure}
+\input{square}
+\input{determinant}
+\input{fixed}
+\input{cubic}
+\input{losses}
+\input{discussion}
+\appendix
+\input{checks}
+\clearpage
+\input{references}
+\end{document}

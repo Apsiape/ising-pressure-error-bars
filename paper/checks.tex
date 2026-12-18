@@ -1,0 +1,21 @@
+\section{Reproducing the calculations}\label{checks}
+\begingroup\small
+The archived programs use Python 3.13 with its standard library and PowerShell 7 with .NET integers. In the directory containing the programs, run each Python file with \texttt{python -I -B} followed by its name, with assertions enabled. Run \texttt{pwsh -NoProfile -File ledger.ps1} for the integer calculation. Compare standard output to the like-named text in \texttt{expected}. Only the last program described below uses the network.
+
+\paragraph{Two finite spin calculations.}
+On a triangle with $e^K=2$ and $e^h=3/2$, \texttt{current\_check.py} groups counts as zero, positive even or odd, with weights $1,\cosh K-1,\sinh K$ on a bulk bond. It sums rational weights for the switch and marked-edge identities. The program \texttt{spin\_check.py} sums integer spin weights on induced graphs, subtracts disconnected partitions and removes unmarked connected weight. For a specified pair the two calculations give
+\[
+  (G_0,G_h,m,\gamma,\tau)=
+  \left(\frac{15}{19},\frac{235}{271},\frac{2705}{3523},
+       \frac{1279}{3523},\frac{352}{66937}\right).
+\]
+The connection probability, marked connection probability and difference $G_h-G_0$ are $3525/5149$, $21201/66937$ and $400/5149$, respectively. Both programs test all seven nonconstant monomials in the two-side comparison. The second also checks~\eqref{count} for every assignment of fixed-open, fixed-closed or random edges and every contact set on four vertices, with trial probability $9/25$.
+
+\paragraph{Matrices and numerical inequalities.}
+The same two programs compare rational elimination with fraction-free Bareiss determinants and exact matrix products for~\eqref{inverse} through size 13. The file \texttt{offsets.py} tests the trace weights and offset bounds through size 64 with integer arithmetic. The script \texttt{ledger.ps1} recomputes the exponents $203$ and $2414$ by integer products.
+
+The program \texttt{binary.py} uses fixed-point intervals with unit $2^{-180}$, directed division, integer square roots and series with remainder bounds. The program \texttt{outward.py} uses adjacent binary64 numbers to round outwards after elementary operations, bounds roots by integer powers and uses a separate logarithm series. Both bound the Hilbert--Schmidt norm and absolute trace by $1/64$ at $z=2^{-31}$, give $3799<2^{2414/203}<3800$ and recover the comparison with Pei. These checks concern coefficients and finite identities. The arguments for unrestricted sizes and thermodynamic limits are analytic.
+
+\paragraph{Conditional input and imported result.}
+The optional \texttt{source.py} prints SHA-256 digests of the five public sections used in Section~\ref{fixed}. These identify the text of the hypotheses. The computation of $\bc$ used in Sections~\ref{pressure} and~\ref{losses} invokes Theorem~J of \cite{Temp}, version 2.0.0, for positive rational finite-range periodic ferromagnetic bonds. The other two deposits \cite{Stable,Gap} provide comparisons.
+\endgroup

@@ -1,0 +1,59 @@
+\section{Temperature tolerance and finite volume}\label{pressure}
+
+We use $0<h\le1$ and, in the plane, $0\le J\le1/16$. Let $S=\sum_y J_{0y}\le8$. The high-temperature path expansion bounds the susceptibility by a geometric sum if $\beta S<1$, since $\tanh(\beta J_{xy})\le\beta J_{xy}$. Comparison to a coordinate plane and the exact square critical point \cite{BDC,DST} give
+\[
+ 1/S\le\bc\le\Kc=\half\ln(1+\sqrt2),\qquad 3/8<\Kc<1/2.
+\]
+We use the Griffiths--Kelly--Sherman (GKS) inequalities for products in nonnegative fields and Fortuin--Kasteleyn--Ginibre (FKG) positive association for increasing functions, the latter also with mixed fields \cite[Ch.~3]{FV}. The Griffiths--Hurst--Sherman (GHS) inequality \cite{GHS} makes a truncated two-spin function nonincreasing in each nonnegative field. Positive-field uniqueness and analyticity follow from Lee--Yang theory \cite{FR}.
+
+\begin{lem}[Changing temperature at fixed field]\label{temp}
+On a transitive finite torus, writing $F=F_\beta(h)$, $m=m_\beta(h)$ temporarily,
+\begin{align}
+ \tfrac12 hm\le F\le hm,\qquad & F\ge\ln\cosh h\ge h^2/4,\label{shape}\\
+ 0\le\partial_\beta F\le\tfrac12 S m^2,\qquad
+ 0\le\partial_\beta\ln F\le S/h,\qquad&
+ 0\le-\partial_\beta(1/F)\le 2S/h^2.\label{thermal}
+\end{align}
+The comparisons, integrated in $\beta$ for~\eqref{thermal}, hold in the thermodynamic limit.
+\end{lem}
+
+\begin{proof}
+The field derivative of $F$ is increasing and concave by positive association and GHS. Integrate it between the chord from zero and its endpoint value. Removing all bonds gives the independent-spin lower bound by GKS, and $\tanh t\ge t/2$ on $[0,1]$. For each bond the increase in its spin product mean between zero field and $h$ is nonnegative by GKS. Its covariance decreases by GHS, leaving an increase at most $m^2$ by transitivity and spin symmetry at zero. There is bond weight $S/2$ per site. Divide the derivative bound by $F$ and $F^2$, respectively, and use $m\le1$. Integration before taking limits avoids any derivative assumption on the infinite-volume zero-field pressure.
+\end{proof}
+
+At fixed $h$ the tolerance $|\Delta\beta|\le h/256$ costs at most $1/(32\ln2)<1/16$ bit in $\log_2 F$. A target of $\eta$ bits allows $h\eta/16$. If $T=1/\beta$ is kept in $[2,8]$, an error $h/64$ in $T$ suffices for the former tolerance. A protocol in which $h$ changes with $T$ must also account for its field change.
+
+An upper bound $U$ on $F$ at either endpoint allows the alternative tolerance $h^2/(512U)$. Indeed the reciprocal then changes by at most $1/32$ of its value there, costing at most $\log_2(32/31)<1/16$ bit. At $J=0$, using $U=2^{52}h^{16/15}$ from Theorem~\ref{squarethm} at the critical endpoint gives $\lceil14n/15+61\rceil$ bits of absolute precision in $\beta$ when this improves on $n+8$.
+
+\begin{prop}[A common lower bound]\label{lower}
+At criticality in either dimension,
+\begin{equation}\label{common}
+         F(h)\ge h^{4/3}/18,\qquad m(h)\ge h^{1/3}/18 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Put $u=\bc+h^{2/3}\le3/2$. The sharpness inequality of Duminil-Copin and Tassion \cite[Thm.~2.1]{DT}, following Aizenman, Barsky and Fern\'andez \cite{ABF}, gives $m_u(0+)\ge\sqrt{1-(\bc/u)^2}$. Hence $F_u(h)\ge h\sqrt{(u-\bc)/u}\ge h^{4/3}/2$. Moving back to $\bc$ adds at most $16h^{-4/3}$ to the reciprocal by~\eqref{thermal}. Use~\eqref{shape} for the magnetization.
+\end{proof}
+
+\paragraph{A finite calculation.}
+Let $F_{\beta,D}$ be the excess per site in a free cube of side $D$. Tile a large torus by these cubes. Each omitted bond contributes to the derivative of the excess by a nonnegative difference of bond expectations, at most one by GKS. Restoring the bonds and taking limits gives, for $\beta\le1$,
+\begin{equation}\label{surface}
+  0\le F_\beta(h)-F_{\beta,D}(h)\le
+  \begin{cases}
+   (2+4J)/D & (d=2),\\
+   3/D &(d=3).
+  \end{cases}
+\end{equation}
+Each diagonal direction crosses at most two families of seams. With
+\[
+               D_n=2^{12+\lceil4n/3\rceil}
+\]
+the relative error at criticality is at most $54/4096<1/64$. Enclose the finite sums of exponentials and their logarithms to absolute error $D_n^{-1}$ in the rise. The combined relative error is then at most $72/4096<1/32$. The same absolute bounds at a trial temperature can be combined with the temperature log error, using~\eqref{common} at the critical endpoint. The side length illustrates the cost of a guarantee even when efficiency is immaterial.
+
+For rational couplings the upper and lower searches for $\bc$ are supplied by Douglas and Mghirbi \cite[Thm.~J]{Temp}. For the lower search one may enumerate finite sets $\Lambda\ni0$ for which the free sum
+\[
+ \sum_{\substack{x\in\Lambda,\ y\notin\Lambda}}\beta J_{xy}
+       \av{\sigma_0\sigma_x}_{\Lambda,\beta,0}<1 .
+\]
+Iteration of the Simon--Lieb inequality gives decay and strictness persists on a neighbourhood. Exponential decay below $\bc$ makes large boxes suffice \cite[\S2]{DT}. The upper search needs separate information. In particular a finite box can have a positive plus-boundary mean below the transition.

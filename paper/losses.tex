@@ -1,0 +1,108 @@
+\section{What finite blocks and field observations lose}\label{losses}
+
+We prove the two remaining assertions of Theorem~\ref{limits}. The first calculation uses the actual critical cubic measure. The second asks what follows if one retains only specified properties of the pressure as a function of the field.
+
+\subsection{A volume requirement for isolated blocks}
+
+For a finite nonempty set $S$ of cubic lattice sites define
+\[
+       L_S(h)=\frac1{|S|}\ln\E_0\exp\left(h\sum_{x\in S}\sigma_x\right)
+\]
+in the full critical zero-field state. This quantity uses the exact marginal, including every correlation on $S$.
+
+\begin{prop}\label{smallblocks}
+For $|S|\le V$, $0<h\le1$,
+\[
+                     0<L_S(h)\le\min\{F(h),2^{22}h^2V^{2/3}\}.
+\]
+If $V\le2^{(1-\eps)n}$ and $h=2^{-n}$, any convex combination $L$ of these estimates satisfies $\log_2(F(h)/L)\ge(2\eps/3)n-27$.
+\end{prop}
+
+\begin{proof}
+For the first upper bound we allow sets that do not tile. On a large torus write $f(S)=|S|L_S$ using the torus law and $f(\varnothing)=0$. The gain from adjoining $x$ is the log of the mean of $e^{h\sigma_x}$ in the tilted law. It increases with the background set by FKG. Order the torus vertices. For every translate of $S$, bound its successive gains by the gains with all preceding vertices present. Summing over translates counts each vertex $|S|$ times. Translation invariance gives $f(S)/|S|\le f(\mathrm{torus})/|\mathrm{torus}|$. Pass to the limit at fixed $S$. Positivity follows from symmetry and nonzero variance.
+
+Along the field on $S$, GHS bounds the second derivative of $f$ by its zero-field variance. Consequently
+\[
+                 L_S(h)\le\frac{h^2}{2}\max_{x\in S}\sum_{y\in S}G_0(x,y).
+\]
+Use~\eqref{infra} through radius $R=\lfloor V^{1/3}\rfloor$. Since $\sum_{j=0}^R(j+1)\le3V^{2/3}$, those shells cost at most $26\cdot3\cdot 2^{14}V^{2/3}$. Each remaining term costs at most $2^{14}V^{-1/3}$. This proves the bound with $2^{22}$. A convex combination cannot exceed this maximum. Compare with~\eqref{common} and use $18\cdot2^{22}<2^{27}$.
+\end{proof}
+
+For example, on passing from $n$ to $2n$ halvings, even volumes up to $2^{(2-\eps)n}$ incur a loss growing linearly in $n$ by applying the proposition with $\eps/2$. The restriction is on using isolated log moments. A method which keeps the interaction between tilted blocks has additional information.
+
+\subsection{Response curves through the same observations}
+
+A strict observation is a rational open interval containing the value at a specified positive field. Its margin can be arbitrarily small. For a response $B$ we impose the following conditions.
+\begin{enumerate}[label=(\roman*)]
+\item $B$ is even, $B(0)=0$, $B\ge\ln\cosh h$ on the real axis, and $B'$ on $h>0$ is increasing and concave with limits zero at zero and one at infinity.
+\item $B$ is analytic in the right half-plane and is a limit, locally uniformly there, of normalized finite ferromagnetic Ising pressure rises with Lee--Yang zeros on the imaginary axis.
+\item The bounds~\eqref{bracket} hold with $-\log_2 B(2^{-n})$ in place of $a_n$ for all $n\ge0$.
+\end{enumerate}
+
+\begin{thm}[Ambiguity after finite observations]\label{ambiguity}
+Any finite set of strict observations of $F$ and $m$ for the critical cubic model can be matched by computable responses satisfying (i)--(iii), using $B'$ for $m$. Two such responses have base-two log rises separated by $(1/3-1/203)n+O(1)$ at $2^{-n}$ and are regularly varying at zero. Others can have no log index, or can be regularly varying with a noncomputable index.
+\end{thm}
+
+\begin{proof}
+Let $q=1/203$, $b=2^{-M}$ and $w=b^{1/3}$ for a large positive multiple $M$ of three. By~\eqref{surface} choose the rise $A$ in a free cubic box at the actual $\bc$ with $0\le F-A\le b^{4/3}/100$ uniformly in real field. For a computable sequence of rationals $u_i\in[q,1/3]$, $i\ge M$, define
+\begin{align*}
+ W_M&=w,\qquad W_{i+1}=2^{-u_i}W_i,\\
+ T(x)&=
+ \begin{cases}
+  w & 0<x<2^M,\\
+  W_i(x/2^i)^{-u_i} & 2^i\le x<2^{i+1},\quad i\ge M.
+ \end{cases}
+\end{align*}
+The continuous decreasing tail has $2^{-i/3}\le W_i\le2^{-iq}$. Put
+\begin{equation}\label{groups}
+ B(h)=(1-w)A(h)+
+ \sum_{j\ge 2^M}\bigl(T(j)-T(j+1)\bigr)\frac{\ln\cosh(jh)}{j}.
+\end{equation}
+The weights of the added groups telescope to $w$. From size $j$ onwards their real contribution is at most $T(j)|h|\le j^{-q}|h|$. This and computability of $\bc$ give computable values. The added derivatives have the same weights on $\tanh(jh)$, so the derivative tail is at most $T(j)$. Condition (i) follows from GHS for the box and the corresponding properties of these functions, using $j^{-1}\ln\cosh(jh)\ge\ln\cosh h$ by convexity.
+
+For (ii) choose logarithms real on the positive axis. On the right half-plane,
+\[
+       j^{-1}\ln\cosh(jh)=h+j^{-1}\bigl(\log(1+e^{-2jh})-\ln2\bigr).
+\]
+This gives normal convergence on compact subsets. Each summand is the rise per site of $j$ spins constrained to coincide. Truncate the mixture, allocate the residual mass to a finite group, and approximate the site fractions by rational fractions realizable by disjoint copies of the groups and the finite box. A common multiple of the sizes and denominators suffices. Let the aligning ferromagnetic couplings in each group tend to infinity. The normalized finite partition ratios converge locally uniformly to those of the constrained groups, by the finite spin sum. The logarithms then converge on compact subsets by the zero-free property and their normalization on the positive axis. The truncations converge by the displayed formula. This realizes the stated Lee--Yang condition.
+
+On $[0,H]$ the error relative to $F$ is at most $b^{4/3}/100+wH$ since $A$ and every group rise lie between zero and $h$. Derivative convergence at each positive field follows by bounding derivatives of convex functions between neighbouring secants and using differentiability of $F$. Both arguments are uniform over the choices of $u_i$. Taking $M$ large therefore fits every strict interval, including the replies along any finite adaptive sequence of observations.
+
+\paragraph{The constants in (iii).}
+For $b\le h\le1$, \eqref{common} gives
+\[
+             B(h)\ge(1-w)(1/18-1/100)h^{4/3}\ge h^{4/3}/64 .
+\]
+For $0<h<b$ put $n=\lceil-\log_2 h\rceil$. Since $\ln\cosh t/t$ increases and exceeds $1/4$ for $t\ge1$, groups of size at least $2^n$ contribute at least $hW_n/4$. Here $W_n\ge2^{-n/3}\ge h^{1/3}/2$.
+
+For the added magnetization use $\tanh t\le\min(1,t)$ for $t\ge0$. When $h\le b$, smaller groups cost at most
+\[
+    2h\sum_{i=M}^{n-1}2^{(1-q)i}
+       \le\frac{2R}{R-1}h^q<6h^q,\qquad R=2^{1-q}>3/2,
+\]
+and the remaining ones cost at most $2^{-nq}\le h^q$. For $h\ge b$ the total costs at most $w\le h^q$. The box derivative is at most $m(h)$ by GKS. At $h=2^{-n}$ use $B\le hB'$ and~\eqref{mag} to obtain
+\[
+      B(h)\le(2^{2414/203}+8)h^{1+q}(n+1)^q
+               \le2^{12}h^{1+q}(n+1)^q .
+\]
+Together these estimates give (iii).
+
+\paragraph{Choices of tail.}
+For $h=2^{-n}$, $n\ge M$, the group term is between $hW_n/4$ and $4hW_n$. Indeed in the range $[2^{n-j},2^{n-j+1})$, $j\ge1$, each unit of weight contributes at most $h2^{-j}$ by $\ln\cosh t\le t^2/2$. Use $W_{n-j}\le2^{j/3}W_n$ and $1+\sum_{j\ge1}2^{-2j/3}<4$. For the fixed box, $A(h)=O_A(h^2)=o(hW_n)$. Hence
+\begin{equation}\label{tailindex}
+             -\log_2 B(2^{-n})=n+M/3+\sum_{i=M}^{n-1}u_i+O(1).
+\end{equation}
+The constant choices $q$ and $1/3$ give separation $(1/3-q)(n-M)+O(1)$. Alternating the endpoints in runs of lengths $2^{2^j}$ gives two subsequential slopes for a single curve, since each run eventually outweighs all its predecessors together.
+
+For a noncomputable limit, enumerate machines starting at $k=0$. Let $H_i$ sum $4^{-k-1}$ over $k\le i$ seen to halt by step $i$, and put $u_i=q+(1/3-q)H_i$. The limit of $H_i$ is noncomputable. After any digit the tail is at most one third of that place value, so successive digits could be recovered from a computable limit and would decide halting. The Ces\`aro means of $u_i$ have the same limit as $u_i$, giving a noncomputable pressure index in~\eqref{tailindex}.
+
+\paragraph{Regular variation.}
+Whenever $u_i\to u$, integrating the piecewise log slope over a fixed log interval gives $T(vx)/T(x)\to v^{-u}$ as $x\to\infty$ for every $v>0$. Integrate the derivative of $\tanh$ up to $jh$ and sum by the tail weights in~\eqref{groups}. This gives
+\[
+ \frac{B'(h)-(1-w)A'(h)}{T(1/h)}
+       =\int_0^\infty \frac{T(\lceil v/h\rceil)}{T(1/h)}\sech^2 v\,dv .
+\]
+Rounding is negligible at fixed $v>0$ by the bounded log slope. The integrand is dominated by $\max(1,v^{-1/3})\sech^2 v$. The integral thus tends to a positive finite constant, with $v^{-u}$ replacing the ratio. Since $A'(h)=O_A(h)$ and $T(1/h)\ge h^{1/3}$ for small $h$, we obtain $B'(th)/B'(h)\to t^u$ for every $t>0$. Integrating for $0<t<1$ with the ratio bounded by one yields $B(h)/(hB'(h))\to1/(1+u)$. In particular $B(th)/B(h)\to t^{1+u}$, also for the noncomputable choice.
+\end{proof}
+
+These curves even obey the one-step bounds $1\le a_{n+1}-a_n\le2$ for their own log rises, by concavity and monotonicity of $B'$. The construction proves Theorem~\ref{limits} together with Proposition~\ref{smallblocks} and the endpoint calculation of Section~\ref{square}. The class retains neither a specified spatial interaction nor arbitrary exact equalities at the observation fields. The theorem gives no example of failure of convergence or computability for the cubic lattice itself.

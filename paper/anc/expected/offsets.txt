@@ -1,0 +1,2 @@
+Exact trace weights and offset inequalities PASS for 4096 signed offsets
+Hilbert-Schmidt, trace and logarithm margins PASS at z = 2^-31

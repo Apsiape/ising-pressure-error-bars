@@ -1,0 +1,117 @@
+\section{What a fit can certify}\label{intro}
+
+Suppose a log--log plot has been straight for the last ten halvings of the field. How much can the slope still change? Even exact observations at ten fields leave the extrapolation error open. For the ordinary square-lattice Ising magnet we bound it from the unit field onwards.
+
+\paragraph{The measurement.}
+Spins take values $\pm1$ on $\Z^d$. Each nearest-neighbour bond has strength one. In the plane we also allow both diagonals of every square, each of strength $J\ge0$. Write $P(\beta,h)$ for the thermodynamic limit of the natural logarithm of the partition function per site, with exponent
+\[
+ \beta\sum_{\{x,y\}}J_{xy}\sigma_x\sigma_y+h\sum_x\sigma_x .
+\]
+The bonds are unordered and $h$ is dimensionless. The critical inverse temperature $\bc$ is the onset of positive spontaneous magnetization. Set
+\[
+ F_\beta(h)=P(\beta,h)-P(\beta,0),\quad F=F_{\bc},\quad
+ m_\beta(h)=\partial_h P(\beta,h),\quad m=m_{\bc}\quad(h>0).
+\]
+Write $F_J$ for the planar critical rise when the diagonal strength matters, with the critical temperature chosen for that $J$. Our data and our estimator are
+\begin{equation}\label{data}
+ h_n=2^{-n},\qquad a_n=-\log_2 F(h_n)\quad(n=0,1,\ldots),\qquad
+ s_n=a_n/n\quad(n\ge1).
+\end{equation}
+The pressure index is $\lim_{h\downarrow0}\ln F(h)/\ln h$, when it exists. Monotonicity between dyadic fields makes this equivalent to $\lim s_n$. Since $hm(h)/2\le F(h)\le hm(h)$, the index is $1+1/\delta$ exactly when $m(h)=h^{1/\delta+o(1)}$. Section~\ref{pressure} proves the comparison.
+
+\subsection{Bounds at a specified field}
+
+The square-lattice exponent is known. The question is how far an individual observation can be from that power.
+
+\begin{mainthm}[Square lattice]\label{squarethm}
+For integers $n\ge0$ set $X=2^{8n/15}$. For $0\le J\le 2^{-48}/X$,
+\begin{equation}\label{squarebound}
+ \left|\log_2 F_J(2^{-n})+16n/15\right|\le 52 .
+\end{equation}
+The same bound holds at any inverse temperature within $2^{-n-8}$ of $\bc(J)$, keeping $h_n$ fixed. More generally, for $L\ge1$ and $0\le J\le\min(1/16,2^{-48}L/X)$, the right side can be replaced by $52+2\log_2 L$.
+\end{mainthm}
+
+At $J=0$ a measurement error of at most $e$ in $\log_2 F$ gives pressure index error at most $(52+e)/n$. With exact data the guarantee reaches $0.01$ at $n=5200$, or $h$ of order $10^{-1565}$. Conversion to $\delta$ amplifies the error. For the exact secant $(a_j-a_i)/(j-i)$, $i<j$, the bound is $104/(j-i)$. A local derivative or a fitted intercept calls for a separate analysis.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[black!45] (0,-.16)--(9.75,-.16);
+\foreach \p/\t in {1/1,2.6667/{16/15},4.75/{1.15},7.25/{1.25},9.3333/{4/3}}{
+ \draw[black!65] (\p,-.16)--(\p,-.28) node[below] {$\t$};}
+\draw[sea!75,densely dashed] (2.6667,1.04)--(2.6667,2.94);
+\foreach \a/\b/\y/\n in {.1667/5.1667/2.65/520,1.6667/3.6667/1.96/1300,2.4167/2.9167/1.27/5200}{
+ \node[anchor=east] at (-.2,\y) {Square,\enspace $n=\n$};
+ \draw[line width=1.45pt,sea] (\a,\y)--(\b,\y);
+ \foreach \z in {\a,\b}{\fill[sea] (\z,\y) circle (2pt);}
+}
+\node[anchor=east] at (-.2,.46) {Cubic,\enspace $n=5200$};
+\draw[line width=1.45pt,rust] (1.065,.46)--(9.3622,.46);
+\foreach \z in {1.065,9.3622}{\draw[line width=1.45pt,rust](\z,.36)--(\z,.56);}
+\end{tikzpicture}
+\caption{Bounds on $s_n$ for nearest-neighbour bonds from Theorems~\ref{squarethm} and~\ref{cubethm}. The square intervals contract about $16/15$. At 5,200 halvings the cubic interval still contains both the numerical prediction near $1.209$ and the mean-field value $4/3$.}\label{bands}
+\end{figure}
+
+Every fixed $J>0$ eventually falls outside the 52-bit interval.
+
+\begin{mainthm}[Fixed diagonal strength]\label{fixedthm}
+Assume the bounded-domain spin theorem of the September 2026 preprint in Section~\ref{fixed}. Then $F_J(h)\asymp_J h^{16/15}$ as $h\downarrow0$ for every sufficiently small fixed $J\ge0$. The locally uniform estimates of its proof give common, unspecified bounds on a smaller interval. A known limiting amplitude and computable values alone do not uniformly yield a stopping rule for the responses of Proposition~\ref{halt}.
+\end{mainthm}
+
+\newpage
+On the cubic lattice we can exclude a range of powers without assuming convergence.
+
+\begin{mainthm}[Cubic lattice]\label{cubethm}
+For the nearest-neighbour model on $\Z^3$ at criticality,
+\begin{equation}\label{mag}
+           m(h)^{203}\le 2^{2414}h\ln(2/h)\qquad(0<h\le1).
+\end{equation}
+For every integer $n\ge0$,
+\begin{equation}\label{bracket}
+ \boxed{\displaystyle
+ \left(1+\frac1{203}\right)n-12-\frac{\log_2(n+1)}{203}
+       \ \le\ a_n\ \le\ \frac43 n+6 .}
+\end{equation}
+Thus $\liminf s_n\ge204/203$ and $\limsup s_n\le4/3$. If the magnetic exponent exists, $3\le\delta\le203$.
+\end{mainthm}
+
+The lower bound improves on $a_n\ge n$ from $n=2448$ onwards, when $n-\log_2(n+1)>2436$. The logarithm in~\eqref{mag} allows $m(h)/h^{1/203}$ to grow. The limiting interval for the pressure index has width $200/609$. It cannot distinguish the numerical estimate $\delta\simeq4.79$ \cite[abstract]{CPRV} from mean field, as Figure~\ref{bands} illustrates. Existence of the cubic index remains open.
+
+Two natural calculations lose a number of bits proportional to the number of halvings. A third obstruction concerns the information in observations of the field response alone.
+
+\begin{mainthm}[Limits of specified estimates]\label{limits}
+The two ordinary planar comparison models in~\eqref{sandwich} give a log interval of width $n+O_J(1)$ at every fixed $0<J\le1/16$. For the cubic model, a normalized log moment on at most $2^{(1-\eps)n}$ sites, $0<\eps\le1$, loses at least $(2\eps/3)n-27$ bits as a lower estimate, even with exact critical marginals and convex mixing. Under the field restrictions of Theorem~\ref{ambiguity}, any finite set of strict observations of the cubic response admits comparison curves whose negative log rises differ by $(1/3-1/203)n+O(1)$ bits.
+\end{mainthm}
+
+The comparison curves can both be regularly varying. For every $t>0$, the ratio of the rise at $th$ to that at $h$ then tends to a power of $t$, with different powers for the two curves. They share the observations and the stated field properties, but need not come from a homogeneous cubic interaction.
+
+\clearpage
+\subsection{What changes relative to known bounds}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.355\linewidth}>{\raggedright\arraybackslash}p{.375\linewidth}@{}}
+\toprule
+Model & Earlier input & Consequence here\\
+\midrule
+Square, $J=0$ & Positive limiting amplitude for $m/h^{1/15}$ \cite[Thm.~4]{CJN} & A numerical error at every scale, with temperature tolerance\\[4pt]
+Square, $J>0$ & Bulk spin limits at fixed weak coupling, assumed in Section~\ref{fixed} & Explicit shrinking interval, two uniform tests sufficient for a fixed interval\\[4pt]
+Cubic & Pei's field powers tending to $1/176257$ \cite[Cor.~1.3]{Pei} & Power $1/203$ with a logarithm and an explicit constant\\
+\bottomrule
+\end{tabular}
+\caption{What is needed to stop at a prescribed accuracy. The cubic improvement still leaves a nonzero limiting width for the pressure index.}\label{landscape}
+\end{table}
+
+\paragraph{Computability.}
+An algorithm can find the critical temperature of each of these ferromagnets with rational couplings \cite[Thm.~J]{Temp}. The ability to locate a transition and to evaluate a response need not extend to the exponent. Douglas and Mghirbi give examples for a gap with a specified volume limit \cite[abstract]{Gap} and for a stable classical critical isotherm \cite[Thm.~E]{Stable}. The square lattice offers a positive counterpart in a model specified independently of the number to be computed. One can prescribe the field, temperature accuracy and finite volume before the calculation.
+
+\paragraph{The plane.}
+Camia, Garban and Newman \cite[Thm.~1.1]{CGN} proved comparability of $m$ with $h^{1/15}$ using the scale $h^{-8/15}$. Camia, Jiang and Newman \cite[Thm.~4]{CJN} proved convergence of the ratio to some $B\in(0,\infty)$. Integration gives $F(h)/h^{16/15}\to15B/16$, already implying some bounded all-dyadic log error. Chelkak, Hongler and Izyurov \cite{CHI} established critical spin limits. Theorem~\ref{squarethm} makes the error numerical. We compare the diagonals to two temperature shifts in the ordinary model. A trace cancellation in a Toeplitz determinant keeps the comparison uniform on the required scale. One surrounding circuit then bounds the magnetization due to a fixed boundary.
+
+\paragraph{Three dimensions.}
+The mean-field lower bound comes from sharpness \cite{ABF,DT}. Aizenman and Fern\'andez \cite{AF} obtained upper controls with a dimensional restriction discussed in \cite[p.~4]{Pei}. Aizenman, Duminil-Copin and Sidoravicius \cite{ADS} proved critical continuity for the cubic model. Duminil-Copin and Panis \cite{DP} give two-point bounds, van Engelenburg, Garban, Panis and Severo \cite[Thm.~1.12]{EGPS} distinguish one-arm observables and give a conditional lower bound in dimension three, and Qiu \cite{Qiu} bounds the critical point.
+
+The closest comparison is Pei \cite[Thm.~1.2 and Cor.~1.3]{Pei}. The allowed powers $c'<1/(64\cdot3\cdot17\cdot27)=1/88128$ for plus-boundary decay give field powers $c'/(2+c')$ approaching $1/176257$ from below. This implies $\delta\le176257$ if the exponent exists. Theorem~\ref{cubethm} gives a stronger bracket than the bounds we found in the literature. We count components touched by the uniform field. Switching sources at a separation chosen by $m^2$ gives a lower bound on their density. Two cuts through a finite box then connect this density to a count of adjacent components.
+
+\paragraph{Reading guide.}
+For a pressure calculation, Section~\ref{pressure} and the statements above suffice. Section~\ref{square} proves the square bound using the determinant estimate proved separately in Section~\ref{det}. Section~\ref{fixed} treats the conditional input and its quantifiers. The cubic proof in Section~\ref{cubic} uses only Section~\ref{pressure} and the elementary reflection argument at the start of Section~\ref{square}. Sections~\ref{losses} and~\ref{discussion} explain what finite observations leave open.

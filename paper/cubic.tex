@@ -1,0 +1,161 @@
+\section{A field bound on the cubic lattice}\label{cubic}
+
+The field touches a random set of connected components. If many sites belong to these components, two sites sampled in a box will often both be marked. They can belong to the same component or to different ones. A two-point bound controls the former possibility. For the latter we compare the pair to a single edge between different marked components, and count such edges by exploring the components.
+
+The counting argument goes back to Aizenman, Kesten and Newman \cite{AKN}, Gandolfi, Grimmett and Russo \cite{GGR} and Cerf \cite[\S\S3--5]{Cerf}. Hutchcroft \cite[\S3]{Hutch} gives a generalized two-ghost inequality and derives field bounds under nonamenability, which excludes $\Z^3$. We adapt Pei's conditional exploration and deletion of two components, including the insertion of two copies of an edge \cite[Lemmas 3.1, 5.2 and 7.1--7.5]{Pei}. The quantitative changes are to count contacts in the uniform field, to switch sources at a distance selected by $m^2$, and to retain the outer correlations in two successive cuts.
+
+\subsection{Two zero-field bounds}
+
+Take even tori tending to infinity. Write $G_0(x,y)$ and $G_h(x,y)$ for the full two-point functions, with one argument suppressed at the origin. We use finite-volume quantities before passing to limits. By GKS and GHS,
+\begin{equation}\label{twoG}
+                m^2\le G_h(x,y)\le G_0(x,y)+m^2 .
+\end{equation}
+The upper estimate compares the truncated correlation to its value at zero. Here $1/6\le\bc\le1/2$ and $\tanh\bc\ge1/8$. At zero field critical continuity \cite{ADS} makes the plus and minus states coincide by domination. This gives uniqueness, ergodicity and zero mean. At positive field use \cite{FR}. Thus the local spin quantities converge.
+
+\begin{lem}\label{twobounds}
+At cubic criticality the infinite-volume correlation satisfies
+\begin{equation}\label{infra}
+                 G_0(x)\le\frac{2^{14}}{1+\|x\|_\infty}.
+\end{equation}
+For an integer $s\ge1$, let $Q=[0,s)^3\cap\Z^3$ and $W=B_{32s}$. In the free zero-field model in $W$,
+\begin{equation}\label{local}
+                 G_W(a,b)\ge2^{-32}s^{-4}\qquad(a,b\in Q).
+\end{equation}
+\end{lem}
+\begin{proof}
+By the infrared bound of Fr\"ohlich, Simon and Spencer and Fr\"ohlich, Israel, Lieb and Simon, in the normalization of \cite[Prop.~1.3]{ADS}, the spectral measure away from zero has density at most $64/|k|^2$ relative to $dk/(2\pi)^3$ on $[-\pi,\pi]^3$. Indeed use $E(k)=2\sum_i(1-\cos k_i)$, $1-\cos t\ge2t^2/\pi^2$ and $\bc\ge1/6$ in the torus bound $1/(2\bc E(k))$. Pass to continuous tests supported off zero. The only possible remaining atom is at zero and is absent by the mean ergodic theorem and zero mean.
+
+For the average on a side-$l$ cube the Fourier transform of its weights is bounded by one and has squared integral $l^{-3}$ by Parseval. Splitting at $|k|=1/l$ bounds the variance by $64/(2\pi^2 l)+64/l<128/l$. For $r=\|x\|_\infty\ge3$, take $l=\lfloor r/3\rfloor$. The Messager--Miracle-Sol\'e inequalities \cite[Prop.~5.1, (5.3)--(5.4)]{AD} bound $G_0(x)$ by every correlation in this average since $3(l-1)\le r$. Now $(r+1)/l\le6$. This proves~\eqref{infra}, using $G_0\le1$ at smaller distances.
+
+For~\eqref{local}, apply the critical free finite-set criterion of \cite[\S2]{DT} at $a$ to $\Lambda=a+B_{3s}$. The sum of $\bc G_\Lambda(a,z)$ over exiting bonds with inside endpoint $z$ is at least one. The criterion uses $\tanh\bc\le\bc$, and a strict bound below one would persist above criticality. There are $6(6s+1)^2\le294s^2$ exiting bonds. By symmetry some $z$ on the positive first face has correlation at least $2^{-11}s^{-2}$. Reflect the cube across that face. GKS at the common site $z$ joins the two correlations, giving at least $2^{-22}s^{-4}$ at displacement $(6s,0,0)$ in the free domain $a+B_{9s}$.
+
+Use coordinates relative to $a$ with signs chosen towards $b$. Fold across $x_1-x_2=4s$ and then $x_1-x_3=2s$. The displacement becomes $(4s,2s,0)$ and then $(2s,2s,2s)$. Fold each coordinate down to the largest even integer at most $|b_i-a_i|$. At each step enlarge the domain to its union with its reflection, increasing the old correlation by GKS. The integer planes separate the nearest-neighbour graph, so the reflection argument of Section~\ref{square} applies in this symmetric union. The radius including the initial offset is at most $(9+4+2+3\cdot4+1)s<32s$. At most three more bonds within $W$ cost a factor at most $8^3$ by GKS. This proves~\eqref{local}.
+\end{proof}
+
+\subsection{A source switch at a chosen distance}
+
+A current assigns a nonnegative integer $n_e$ to each edge with weight $\prod_e K_e^{n_e}/n_e!$. Its sources are vertices of odd incident sum. In the field model add a ghost vertex with one edge of strength $h$ to each site. The ghost parity is forced by the bulk parities. Bulk edges have strength $\bc$ in both models. Let $Z_0(S),Z_h(S)$ be the sums for prescribed bulk source set $S$. By expanding exponentials, $Z_i(S)/Z_i(\varnothing)$ is the spin product mean for $S$ in model $i$ \cite{Currents}.
+
+Draw independent sourceless currents, the first at zero field and the second in field $h$. Form their union on the bulk by opening every edge with positive total count. The ghost is omitted from connectivity, written $\leftrightarrow$. A component and all its sites are \emph{marked} if some vertex in it carries a positive ghost count. Set
+\[
+ \gamma=\Prob(x\text{ is marked}),\qquad
+ \tau=\Prob(x,y\text{ are in distinct marked components})
+\]
+for neighbours $x,y$. By symmetry these probabilities are independent of location and orientation. At fixed $h$, pass when needed to a common subsequence for $\gamma,\tau$ and the corresponding pair events at all fixed sites, using countability. We need only these limiting probabilities.
+
+\begin{lem}[Density of marks]\label{switch}
+In finite volume,
+\begin{align}
+ \Prob(x\leftrightarrow y)&=G_0(x,y)G_h(x,y),\label{connect}\\
+ G_0(x,y)[G_h(x,y)-G_0(x,y)]&\le
+ \Prob(x\leftrightarrow y,\ \text{component marked})\le\gamma .\label{switchcost}
+\end{align}
+Consequently, in the subsequence limit,
+\begin{equation}\label{density}
+                              \gamma\ge m^4/64 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Take $x\ne y$ and normalize all double sums by $Z_0(\varnothing)Z_h(\varnothing)$. Fix the total multigraph and distinguish its edge copies. The binomial factors for assigning copies to the two currents give equal weight to each colouring, since the bulk strengths agree. On connection choose a path deterministically from the total bulk multigraph. Exchanging colours on its copies toggles $S=\{x,y\}$ in both source sets and is a bijection. Ghost counts never move. When both currents have sources $S$, the first supplies a bulk path by parity. Switching to the sourceless pair proves~\eqref{connect}.
+
+Next put $S$ only in the field current. The total mass is $G_h(x,y)$. On connection, switching leaves only the zero-field current sourced, so connected mass is exactly $G_0(x,y)$. On disconnection the bulk component of $x$ in the field current alone omits $y$ and has an odd sum of ghost counts. Discard the sourceless zero-field current. The normalized field-source mass with this contact is at least $G_h-G_0$.
+
+Insert an independent \emph{sourced} zero-field current, multiplying by $G_0$. It supplies a path, so we can switch both source sets away. The connection and the mark in the union survive the switch, proving~\eqref{switchcost}. For $x=y$ the identities follow directly. The cost of obtaining the path is a two-point function. Compare the path parity changes in \cite[(3.7)--(3.10)]{ADS}.
+
+In the limiting spin law choose the least $k\ge1$ with $G_0(ke_1)\le m^2/2$, possible by~\eqref{infra}. The predecessor, including the origin if $k=1$, has correlation above $m^2/2$. GKS with the last bond gives $G_0(ke_1)\ge m^2/16$. By~\eqref{twoG} the difference $G_h-G_0$ is at least $m^2/2$ there. Take the limit in~\eqref{switchcost} at this fixed pair. This yields $\gamma\ge m^4/32$, implying~\eqref{density}.
+\end{proof}
+
+\subsection{How often two marked components meet an edge}
+
+\begin{lem}[Adjacent components]\label{adjacent}
+The limiting probabilities satisfy
+\begin{equation}\label{tau}
+                   \tau\le2^{17}\sqrt{\gamma hm\ln(2/h)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+Embed a cube of side $l=\lceil64h^{-2}\rceil$, volume $V=l^3$, in a much larger torus. Condition on the edge parities of both currents, all ghost counts and all exterior bulk counts, including those on edges leaving the cube. The internal edges even in both currents are now independent Bernoulli trials for openness, with parameter
+\[
+             p=1-\cosh^{-2}\bc=\tanh^2\bc\ge1/256 .
+\]
+Indeed the conditional probability of count zero for one even edge is $1/\cosh\bc$. All other internal edges are open. Exterior connections can be contracted. The sites carrying ghost contacts are fixed, but the components containing them still depend on the trials.
+
+For a marked component $C$ let $k_C$ count trials incident to it and $o_C$ count open trials in it, each edge counted once per component. If $H$ counts internal edges with endpoints in distinct marked components, then
+\begin{equation}\label{count}
+                     p\,\E H=\E\sum_{C\ {\rm marked}}(p k_C-o_C).
+\end{equation}
+Remove one trial edge temporarily. If neither endpoint component is marked, its contribution is zero. Otherwise opening contributes $p-1$, and closing contributes $p(1+I)$ where $I$ indicates two distinct marked components before reinsertion. The mean is $p(1-p)I$, exactly $p$ times the chance of the edge being counted in $H$. This includes loops after contraction. Sum over the trials.
+
+Explore from an internal vertex, following all known connections and revealing previously unseen trials on the boundary of the explored set until its component is complete. This reveals precisely the incident trials. Continue in any fixed order on unused trials after stopping. Conditional on the frozen data the outcomes in this order are independent Bernoulli variables. Hoeffding's inequality and a union bound over $V$ starts and at most $3V$ lengths give
+\[
+              |pk_C-o_C|\le t\sqrt{k_C},\qquad t=16\sqrt{\ln(2/h)}
+\]
+for every component touching a trial except on an event of probability at most
+$6V^2 e^{-2t^2}\le 6\cdot2^{38}h^{-12}(h/2)^{512}\le h^6$.
+Here $V\le65^3h^{-6}<2^{19}h^{-6}$ and every relevant component has an internal vertex.
+
+Now average over the frozen data. The expected ghost count at a vertex is $hm$ with the finite-torus mean, by shifting that count down by one in the current sum. Each relevant marked component has such a contact inside or touches the boundary. Their expected number is thus at most $Vhm+6l^2$. At most six incidences per marked vertex inside give $\E\sum_{C\ {\rm marked}} k_C\le6V\gamma$ in finite volume. On failure the absolute sum in~\eqref{count} is at most $6V$. Apply Cauchy--Schwarz first over components and then in expectation. There are $3(l-1)l^2\ge V$ internal edges. Divide by $V$ and take the subsequence limit to get
+\[
+               p\tau\le t\sqrt{6\gamma(hm+6/l)}+6h^6 .
+\]
+Since $m\ge\tanh h\ge h/2$, $6/l\le(12/64)hm$. By~\eqref{density} and $\ln2>1/2$, $\sqrt{\gamma hm\ln(2/h)}\ge h^3/64$. The coefficient in~\eqref{tau} can therefore be taken as $256(16\cdot4+6\cdot64)<2^{17}$.
+\end{proof}
+
+\subsection{From a separated pair to one edge}
+
+\begin{lem}[Two cuts]\label{cuts}
+For $a,b\in Q$ as in Lemma~\ref{twobounds}, let $T(a,b)$ mean that $a,b$ belong to distinct marked components. Then
+\begin{equation}\label{separate}
+                   \Prob(T(a,b))\le 2^{204}s^{16}\tau .
+\end{equation}
+\end{lem}
+\begin{proof}
+Assume $a\ne b$ and work on a torus containing $W$. Write $A,B$ for the full bulk components of $a,b$ on $T$. If some lattice edge in $W$ joins these sets, a union bound costs $3|W|\tau$. Otherwise condition afresh on the two components and the counts of both currents on all incident edges, including ghost edges. We have released the parity conditioning of Lemma~\ref{adjacent}. All cut counts vanish. The specified components, their marks and absence of a joining edge in $W$ are determined by the exposed data. The two remaining currents are independent sourceless currents on the complement, since the weights factor and bulk parities force ghost parity.
+
+Put $U=W\setminus(A\cup B)$. Index oriented edges in $W$ by $e=(u,u')$ from $A$ to $U$ and $f=(v,v')$ from $B$ to $U$. Apply the free Simon--Lieb inequality \cite[Lemmas 2.2 and 5.2]{Pei} starting at $b$ with set $W\setminus A$ inside $W$, then at $u'$ with set $U$ inside $W\setminus A$. This gives
+\begin{align*}
+ G_W(a,b)&\le\bc\sum_e G_W(a,u)G_{W\setminus A}(b,u'),\\
+ G_{W\setminus A}(u',b)&\le\bc\sum_f G_U(u',v')G_{W\setminus A}(v,b).
+\end{align*}
+Enlarge only the last factor back to $W$ by GKS. Keeping both outer factors allows us to sum their squares. By~\eqref{infra}, shell sizes at most $26(j+1)^2$ through $64s$ give
+\[
+          \sum_{u\in W}G_W(a,u)^2\le26\cdot65\cdot2^{28}s<2^{40}s ,
+\]
+and likewise at $b$. Each endpoint occurs at most six times, costing at most $2^{43}s$ per side. Cauchy--Schwarz on the product of the two edge sets, with $\bc^2\le1$ and~\eqref{local}, yields
+\begin{equation}\label{middle}
+             \sum_{e,f}G_U(u',v')^2\ge
+             \frac{(2^{-32}s^{-4})^2}{(2^{43}s)^2}=2^{-150}s^{-10}.
+\end{equation}
+By~\eqref{connect} on the whole complement, field monotonicity and free-domain monotonicity, each square is bounded above by the conditional probability that $u'$ and $v'$ connect there. If the endpoints coincide the probability is one. We sum these probabilities with multiplicity.
+
+Fix an oriented pair with that connection and change the zero-field count on $f$ from zero to two. This preserves parity and multiplies the weight by $\bc^2/2$. The connecting component joins $B$ while $A$ remains separate. The edge $e$ now has endpoints in distinct marked components. For this fixed edge pair, resetting the count on $f$ to zero recovers the entire input, including $A,B$. Thus the map is injective even after summing over the choices of components. Integrating~\eqref{middle} and paying for at most $(6|W|)^2$ pairs gives
+\[
+  2^{-150}s^{-10}\Prob(T,\ \text{no joining edge in }W)
+                 \le (6|W|)^2\,128\,\tau ,
+\]
+since $2/\bc^2\le128$. Use $|W|\le(65s)^3$, add the direct case and take limits at fixed $s$. The coefficient of $s^{16}\tau$ is at most
+$3\cdot65^3+2^{150}(6\cdot65^3)^2\,128<2^{204}$.
+\end{proof}
+
+\subsection{Closing the second moment}
+
+\begin{proof}[Proof of Theorem~\ref{cubethm}]
+Take the second moment of the fraction of sites in $Q$ in marked components. For a same-component pair use~\eqref{connect} and~\eqref{twoG}, and for different components use~\eqref{separate}. Take the limit at fixed $s$ before applying~\eqref{infra}. We get
+\begin{align}
+ \gamma^2&\le |Q|^{-2}\sum_{a,b\in Q}G_0(a,b)[G_0(a,b)+m^2]+2^{204}s^{16}\tau\notag\\
+          &\le 2^{38}(s^{-2}+m^2/s)+2^{204}s^{16}\tau .\label{second}
+\end{align}
+Indeed sum $26(j+1)^2$ times the corresponding powers of $2^{14}/(j+1)$ for $0\le j<s$ and divide by $s^3$.
+
+Choose $s=\lceil2^{60}m^{-6}\rceil$. The first term in~\eqref{second} is at most $2^{38}(2^{-120}+2^{-60})m^8<2^{-13}m^8\le\gamma^2/2$. By~\eqref{tau},
+\[
+ \gamma^2/2\le 2^{204+17}s^{16}\sqrt{\gamma hm\ln(2/h)},\qquad
+ \gamma^3\le2^{444}s^{32}hm\ln(2/h) .
+\]
+The second inequality uses $\gamma>0$ by~\eqref{density}. Substitute $\gamma\ge2^{-6}m^4$ and $s\le2^{61}m^{-6}$ to obtain
+\[
+        m^{\,4\cdot3+6\cdot32-1}
+          \le 2^{\,6\cdot3+444+61\cdot32}h\ln(2/h).
+\]
+The exponents are $203$ and $2414$, proving~\eqref{mag}. At $h=2^{-n}$ use $\ln(2/h)\le n+1$, $2414<12\cdot203$, $F\le hm$ and~\eqref{common}. These give~\eqref{bracket} with $\log_2 18$ even in place of $6$. The limiting statements follow from~\eqref{data} and~\eqref{shape}.
+\end{proof}

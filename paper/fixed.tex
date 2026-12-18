@@ -1,0 +1,77 @@
+\section{What a fixed diagonal coupling requires}\label{fixed}
+
+The relevant observable is a spin in the interior of a disk. Giuliani, Greenblatt and Mastropietro \cite{GGM} treat perturbed energy correlations. Aizenman, Duminil-Copin, Tassion and Warzel \cite{ADTW} prove emergent Pfaffian structure at the boundary, and Cava, Giuliani and Greenblatt \cite{CGG} study half-plane boundary spins. Fixing the edge of a disk leaves the spin at its centre a bulk observable.
+
+Our conditional input is Theorem~1.1 of OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Conformal-universality-of-bulk-Ising-correlations-under-weak-interactions-September-23-2026}{\emph{Conformal universality of bulk Ising correlations under weak interactions}} (23 September 2026). We use its section numbering below. Its companion
+\href{https://github.com/openai/math/tree/main/preprints/Buffered-comparison-and-stopping-band-resolution-in-critical-Ising-September-23-2026}{\emph{Buffered comparison and stopping-band resolution in critical Ising}} (same date) concerns pinned-spin comparison and interface observations. The stopping problem here concerns the field dependence of the pressure.
+
+\subsection{Two disks determine the power}
+
+\begin{proof}[Conditional deduction in Theorem~\ref{fixedthm}]
+Set the preprint's nearest-neighbour strength to one, its even potential to one on both diagonal pair types and zero otherwise, and its perturbation parameter $\lambda$ to $J$. Each pair is counted once. In plus boundary conditions exterior spins are fixed and interactions meeting the domain are retained. Take mesh $1/r$. At the inverse temperature given by that theorem, use the following two specializations of the bounded-domain limit.
+\begin{itemize}
+\item In the unit plus disk the mean at the centre is $O_J(r^{-1/8})$.
+\item In a free disk of fixed radius $H=2^{448}$ the two-spin function at $0,(1,1)$ is at least $c_J r^{-1/4}$ for all sufficiently large $r$, with $c_J>0$.
+\end{itemize}
+The points are mesh sites for integer $r$. The theorem multiplies the reference limits by a nonzero factor per spin. For the positivity required in the second assertion one may use the critical spin limits \cite{CHI}. Here is also a direct bound. At $J=0$ the full-plane correlation is at least $r^{-1/4}/4$ by Proposition~\ref{toeplitz}. Wiring raises the full even two-point function, while GHS bounds its truncated part by the free correlation. Thus the deficit in the free disk is at most the product of the two plus means. Each mark admits an interior square of radius $Hr/4$ in lattice units. Choose a dyadic $s\in(Hr/16,Hr/8]$ and apply Lemma~\ref{wired}, available at every such scale when $J=0$. The product is at most
+\[
+               2^{98}(Hr/16)^{-1/4}=2^{-13}r^{-1/4}<r^{-1/4}/8 .
+\]
+The limiting reference correlation is therefore strictly positive.
+
+The first disk excludes positive spontaneous magnetization by plus-domain monotonicity. The second excludes a subcritical temperature parameter by free-domain monotonicity and exponential decay \cite[Thm.~2.1]{DT}. This identifies the constructed inverse temperature with $\bc(J)$. Plus and minus domination then give uniqueness. The unit disk sits inside $B_r$ in lattice units, and enlarging the free disk increases its correlation. Lemma~\ref{convert} now applies.
+
+For common constants we use additional estimates from the proof, since the theorem itself fixes $\lambda$. On a smaller closed real interval, the boundary background bound of \S6.2 is $C|\lambda|\gamma^j$ with $\gamma<1$ through the window for each fixed domain. The remainder for one source in \S7.2 tends to zero locally uniformly. For the two fixed configurations, the error sum in \S7.3 at step $k$ is bounded, apart from a vanishing preliminary term, by
+\[
+           C\sum_{i=0}^{k-1} K^i \eps_{k-1-i}\exp(-c q_* L^i).
+\]
+Here $L>1$ is the blocking factor of that proof, $q_*>0$ is fixed by the geometry and $K$ bounds the Lipschitz constants. The background and one-source estimates allow each error majorant $\eps_j$ to be replaced by its supremum on the smaller interval, still tending to zero. Summable domination and the bounded-density comparison in \S7.4 give uniform errors. By continuity shrink the interval so the spin factor lies in $[1/2,2]$. The reference limits are independent of $J$, so common $A,B,r_0$ in Lemma~\ref{convert} follow under these estimates.
+\end{proof}
+
+\subsection{The scale left unspecified}
+
+For a numerical fixed interval, a sufficient output is four numbers $J_*>0$, $A>0$, $B$ and $r_0$ in Lemma~\ref{convert}, valid for every $J\in[0,J_*]$. To see where one would need quantitative information in the cited proof, return to the \emph{unperturbed} critical model. For a function $f$ of the spins in $B_s$, let $\mu f$ be plane expectation, $P_R f$ its conditional average given the cutting spins of $B_R$, and
+\[
+                 d_R(f)=\E^+_{\mathrm{disk}(4R)} f-\mu f .
+\]
+The uniform bulk conditional averaging proposition of \S4 requires, for each sufficiently large fixed $\ell=R/s$ and all sufficiently large $s$,
+\begin{align}
+ |d_R(f)|&\le C\ell^{-d}\|f\|_\infty,\notag\\
+ \|P_R f-\mu f\|_\infty&\le C|d_R(f)|+C\ell^{-p}\|f\|_\infty .\label{radial}
+\end{align}
+Here $(d,p)$ is $(1,3)$ for even tests invariant under quarter-turns, $(1,2)$ for general even tests and $(1/8,9/8)$ for odd tests. The norm on the left takes the worst contour configuration. In \S5.4 one subtracts a multiple of the distinguished local field so that the disk response vanishes. Summing translated even terms then costs two powers of the blocking factor. With carrier cutoff $M$ the short part costs
+\[
+                         C L^2(1+M)(CM/L)^3 .
+\]
+Power two in place of three would eliminate the gain as $L$ grows.
+
+A numerical use of~\eqref{radial} needs $C$, a minimum ratio and a cutoff $s_0(\ell)$ valid for \emph{every} $s\ge s_0(\ell)$, every test in the appropriate unit ball and every contour. In \S4.5 the finite families of tests lead to limiting moment matrices and a subsequence contradiction. That argument excludes arbitrarily late failures but leaves their last possible scale non-explicit. The initial map in \S6.1 depends on the chosen starting radius, so this cutoff enters the coupling interval. One would also need bounds for calibration, boundary charts, the analytic map radius and the stable graph neighbourhood. This is a quantitative step beyond the qualitative result of the preprint.
+
+\subsection{Why convergence alone cannot supply a cutoff}
+
+\begin{prop}[No uniform extraction]\label{halt}
+Even for uniformly computable families of responses $U_J$ affine in $J\in[0,1]$, with the same known $U_0$ and the same known positive limit of $U_J(h)/h^{16/15}$ uniformly in $J$ for each family, there is no general algorithm returning rational $0<J_*\le1$ and integers $C,n_0\ge0$ such that
+\[
+  |\log_2 U_J(2^{-n})+16n/15|\le C\log_2(n+2)
+   \qquad(0\le J\le J_*,\ n\ge n_0).
+\]
+The algorithm is given computation procedures for the values and the limiting amplitude, with the convergence promise.
+\end{prop}
+\begin{proof}
+Put $g_j(h)=j^{-1}\ln\cosh(jh)$ for integer $j\ge1$. Take $U_0$ to be their mixture with weights $j^{-1-1/15}/Z$, where $Z$ is the sum of the weights before normalization. Dividing $U_0$ by $h^{16/15}$ gives the Riemann sum with mesh $h$, scaled by $1/Z$, for
+\[
+                      \int_0^\infty u^{-2-1/15}\ln\cosh u\,du .
+\]
+The integrand is bounded at zero by $u^{-1/15}/2$ and at infinity by $u^{-1-1/15}$. Integral comparison gives effective tails for the integral and sums. This gives a computable positive amplitude. Using every integer size ensures convergence of the amplitude.
+
+Given a machine, if it first halts at time $t\ge1$, transfer weight $cJ\,2^{-t/30}$ from size one to size $2^t$, with $c=1/32$. Otherwise leave the mixture unchanged. The initial mass at one is at least $1/16$ since $Z\le16$. If no halt has occurred by time $T$, the possible change is at most $c|h|2^{-T/30}$, giving uniform computability. For each machine the change is either zero or $O_t(h^2)$ uniformly in $J$. It preserves the limiting amplitude.
+
+At $h=2^{-t}$ for $t\ge2$, $\ln\cosh1>1/4$ and $g_1(h)\le h^2/2\le h/8$. The increment is at least $cJh\,2^{-t/30}/8$. After division by $h^{16/15}$ it is at least $(cJ/8)2^{t/30}$. From the proposed output choose $J=J_*/2$. One can find a cutoff beyond $n_0$ and $2$ after which
+\[
+                  t/30+\log_2(cJ/8)>C\log_2(t+2)
+\]
+permanently, since the difference increases for $t+2>60C$ and diverges. A halt beyond that cutoff is impossible. Simulation through the cutoff would decide halting.
+\end{proof}
+
+This proves the extraction assertion of Theorem~\ref{fixedthm}. The examples are mixtures of finite responses. Spatial information about the diagonal Ising model could supply a quantitative bound that these promises omit.

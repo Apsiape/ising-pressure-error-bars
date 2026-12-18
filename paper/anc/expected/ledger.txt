@@ -1,0 +1,2 @@
+C: square and pressure constants PASS
+C: cubic constant 2^2414, power 203 and interpolation margin PASS

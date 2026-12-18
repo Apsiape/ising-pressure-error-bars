@@ -1,0 +1,80 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/binary.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/current_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/binary.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/current_check.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/ledger.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/offsets.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/outward.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/source.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/spin_check.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/ledger.ps1",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/offsets.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/outward.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/source.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/spin_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "SHA256SUMS",
+      "usage": "ignore"
+    }
+  ]
+}

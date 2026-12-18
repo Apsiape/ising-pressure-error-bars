@@ -1,0 +1,21 @@
+\section{When can the measurement stop?}\label{discussion}
+
+For the ordinary square lattice, choose the desired error in the pressure index and budget the measurement error in bits. If these numbers are $\eta$ and $e$, respectively, $\lceil(52+e)/\eta\rceil$ halvings suffice for the ratio in~\eqref{data}. Much of the constant comes from four rectangle crossings. A better bound for the wired box could reduce this cost. For a fixed diagonal perturbation the central question is how early the two zero-field tests of Lemma~\ref{convert} hold uniformly.
+
+On the cube, a useful target would compare the same magnet at different fields. Suppose for all $n\ge1$ we had a computable bound
+\begin{equation}\label{summable}
+      \max_{n\le j\le2n}|s_j-s_n|\le e(n),\qquad
+      E(n)=\sum_{i\ge0}e(2^i n)
+\end{equation}
+with a computably summable tail along doublings. Telescope from $n$ to the last doubled index below an arbitrary later index, then use the bound once more for the partial interval. Along doublings from one the tails vanish, so this proves existence of the limit. For each $n$ the limit belongs to $[s_n-E(n),s_n+E(n)]$, enlarged by any evaluation error. Even an unspecified bound $C n^{-\rho}$ with $C<\infty$, $\rho>0$ would imply individual computability by fixing rational weakenings of these two constants. Supplying usable values is a further question.
+
+One can phrase this target entirely in terms of finite zero-field laws. In a free critical cube of side $D_n$ from Section~\ref{pressure}, put
+\[
+       c_n=-\log_2\left[D_n^{-3}\ln\E_{0,D_n}
+                 \cosh\left(2^{-n}\sum_x\sigma_x\right)\right].
+\]
+By symmetry this is the negative log of the finite rise. Equations~\eqref{common} and~\eqref{surface} give $|a_n-c_n|<1$. Thus replacing $s_j$ by $c_j/j$ changes the maximum in~\eqref{summable} by at most $2/n$, summable along doublings. A bound transfers in either direction. The outstanding problem is to compare different box laws as the size and field change together. The cubic bracket alone leaves that problem open.
+
+\section*{How this work was done}\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The language models named on the title page assisted with mathematical arguments, examples, programs and exposition. The planar calculation separates zero-field spin estimates from the field comparison. The cubic calculation combines a switching identity with conditional exploration and a second moment. Mixtures of finite spin groups test which conclusions require spatial information. The finite calculations use two representations of a spin system, exact matrix identities and directed arithmetic for numerical inequalities.

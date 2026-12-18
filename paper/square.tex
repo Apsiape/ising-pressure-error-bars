@@ -1,0 +1,125 @@
+\section{From two zero-field tests to the square bound}\label{square}
+
+For $B_r=[-r,r]^d\cap\Z^d$ write $b(r)=\av{\sigma_0}_{B_r,0}^+$ with exterior spins fixed to plus, and $G(x)=\av{\sigma_0\sigma_x}_0$ in the plane. We suppress $\beta$ and use the unique state when available. On the ordered side of the ordinary model use the symmetric mixture of plus and minus states, whose even correlations equal the plus ones. The lower estimates below use only temperatures with uniqueness.
+
+\subsection{Two tests at the field scale}
+
+Setting the exterior of $B_R$ to plus gives an upper bound for $m(h)$. Integrate the field derivative inside the box. By GHS one can remove the positive boundary fields and the interior field in the covariances, then use GKS to enlarge the free box. Also, two boxes of radius $\lfloor t/3\rfloor$ centred at distance $t\ge4$ in maximum norm have no joining bond. Conditional on the exterior their means have absolute value bounded by the plus means. Thus
+\begin{equation}\label{tests}
+ m(h)\le b(R)+h\sum_{x\in B_R}G(x),\qquad
+ G(x)\le b(\lfloor t/3\rfloor)^2\quad(t=\|x\|_\infty\ge4).
+\end{equation}
+For a side-$r$ square $Q$ put $V_r=\sum_{x,y\in Q}G(x-y)$. In a tiled torus the exponentials of the block spin sums times $h$ are increasing. Apply FKG, sign symmetry and $\cosh t\ge1+t^2/2$, then pass to the limit at fixed $r$ to get
+\begin{equation}\label{block}
+             F_\beta(h)\ge r^{-2}\ln(1+h^2 V_r/2).
+\end{equation}
+
+\paragraph{Reflection.}
+In a symmetric finite domain let a reflection plane through sites separate the two open halves, so no bond joins them directly. For two sites on the same side the correlation dominates that obtained by reflecting one. Indeed, conditional on the fixed plane, the halves are independent and mirror images. The difference is the mean conditional covariance in one half, nonnegative by FKG. Integer coordinate planes work even with both diagonal couplings. Taking symmetric exhaustions and folding $(r,r)$ down to smaller nonnegative even coordinates, for even $r$ we obtain
+\begin{equation}\label{fold}
+                       V_r\ge r^4 G(r,r)/4 .
+\end{equation}
+Exactly one quarter of the ordered pairs have both differences even. We also use the same argument in the nearest-neighbour cubic lattice.
+
+\begin{lem}[Sufficient numerical data]\label{convert}
+Suppose at criticality with uniqueness, for all dyadic $r\ge r_0$ with $r_0\ge4$ dyadic,
+\[
+       b(r)\le B r^{-1/8},\qquad G(r,r)\ge A r^{-1/4},
+       \qquad B\ge1,\quad 0<A\le1 .
+\]
+Set $M=\max(B,r_0^{1/8})$. Whenever $X=h^{-8/15}\ge r_0$,
+\[
+                    A/64\le F(h)/h^{16/15}\le128M^2 .
+\]
+\end{lem}
+\begin{proof}
+Monotonicity in the domain gives $b(t)\le2^{1/8}M t^{-1/8}$ for positive integers $t$. Since $\lfloor t/3\rfloor\ge t/5$ for $t\ge4$, \eqref{tests} gives $G(x)\le4M^2t^{-1/4}$ off zero, including smaller distances by $G\le1$. Summing $8j$ sites per shell gives $\sum_{B_r}G\le64 M^2 r^{7/4}$. Choose the largest dyadic $r\le X$. In~\eqref{tests} use $r>X/2$, $X^{-1/8}=h^{1/15}$ and $h^2 X^{7/4}=h^{16/15}$. For the other side insert~\eqref{fold} into~\eqref{block} and use $\ln(1+z)\ge z/2$ at $z=Ah^2r^{15/4}/8\le1$. The resulting coefficient is at least $A2^{-7/4}/16>A/64$.
+\end{proof}
+
+In particular integer choices $2^{8n_0}\ge r_0^{15}$ and $2^C\ge\max(64/A,128M^2)$ suffice for a constant $C$ in the log bound for all $n\ge n_0$. These tests isolate the scale needed in the approach of Camia, Garban and Newman \cite{CGN}. To keep the numerical cost small we bound the correlation sum directly in the ordinary comparison models.
+
+\subsection{Replacing a diagonal by two sides}
+
+Use dimensionless strengths $K$ for sides and $D$ for diagonals. Denote the excess by $F(K,D;h)$. On a torus of side at least five, for a spin monomial $A$, $K\ge1/8$, $D,h\ge0$,
+\begin{equation}\label{replica}
+       0\le\partial_D\av A\le10\,\partial_K\av A .
+\end{equation}
+To see this, write a diagonal product as $BC$ with $B=\sigma_x\sigma_y$ and $C=\sigma_y\sigma_z$ along a two-edge route. For independent replicas use
+\[
+ \Cov(A,BC)=\half\E[(A-A')(BC-B'C')].
+\]
+Condition on the set where the spins disagree. The first replica now consists of two independent induced ferromagnets with doubled couplings. Its field is zero on the disagreement set and doubled on the complement. For any monomial the change of sign is determined by this partition. The conditional contribution is zero unless both $A$ and $BC$ change sign, in which case it equals twice the conditional mean of $ABC$.
+
+Exactly one of $B,C$ changes in that case. If it is $B$, the endpoints of $C$ belong to one class. Thus $\av C\ge\tanh(2K)>1/5$ conditionally. Conditional GKS on $ABC$ and $C$ gives $\av{AB}\ge\av{ABC}/5$. Interchange $B,C$ for the other case. All contributions to the two side covariances are nonnegative by the same replica formula. The diagonal covariance is therefore bounded by five times their sum. Average over both routes and sum over both diagonals of all plaquettes. Each side has total multiplicity two, proving~\eqref{replica}.
+
+Apply~\eqref{replica} to one spin, then integrate in $h$. Removing $D$ while raising $K$ by $10D$ increases the response. The comparison passes to the pressure limit and, by division by $h$ and a right limit, to spontaneous magnetization. Compare just below $\Kc/(1+10J)>1/8$ for the lower bound on $\bc(J)$ and use GKS for the other side. It follows that
+\begin{align}
+  K_-=\frac{\Kc}{1+10J}\le\bc(J)\le\Kc,\quad &K_+=\Kc(1+10J),\notag\\
+  F(K_-,0;h)\le F_J(h)&\le F(K_+,0;h).\label{sandwich}
+\end{align}
+In the same way $|\bc(J')-\bc(J)|\le5|J'-J|$ on this range. For $J'>J$ start just above $\bc(J')$, replace the excess diagonal strength $\beta(J'-J)$ by ten times as much side strength, then raise the remaining diagonal strength to the value for $J$ at that new inverse temperature. Let $\beta$ decrease to $\bc(J')$ and use $10\Kc<5$.
+
+\subsection{One circuit in the rotated lattice}
+
+For the ordinary plane put $D_N(K)=G_K(N,N)$. The determinant estimate of Section~\ref{det} gives
+\begin{equation}\label{diag}
+  2^{-3}N^{-1/4}\le D_N(K)\le2N^{-1/4}
+ \quad\text{if}\quad N|1-\sinh^{-2}(2K)|\le2^{-31}.
+\end{equation}
+Take the interval in Theorem~\ref{squarethm} with $Y=X/L\ge4$ and let $r$ be the largest dyadic at most $Y$. At either $K_\pm$,
+\[
+ |K_\pm-\Kc|\le10J<1/16,\qquad
+ |1-\sinh^{-2}(2K_\pm)|\le2^{10}|K_\pm-\Kc|\le2^{-34}/Y.
+\]
+Indeed $4\cosh(2K)/\sinh^3(2K)$ is decreasing and below $10$ at $\Kc-1/16$. Thus~\eqref{diag} applies through $N=8r$.
+
+\begin{lem}[Wired box]\label{wired}
+At $K=K_+$, $b(2s)\le2^{49}s^{-1/8}$ for dyadic $4\le s\le r$.
+\end{lem}
+\begin{proof}
+The case $s=4$ follows from $b\le1$. For $s\ge8$ use the ordinary planar random-cluster model with cluster weight $q=2$ and bond parameter $1-e^{-2K}$. The crossing argument of Beffara and Duminil-Copin \cite[\S1.1, Lemmas 6--7 and Prop.~8]{BDC} uses the rotated lattice. In integer layers its coordinates and steps are
+\[
+ u=x+y,\qquad v=x-y,\qquad u\equiv v\pmod 2,\qquad
+ (\Delta u,\Delta v)=(\pm1,\pm1).
+\]
+Their Euclidean short length is $s/\sqrt2$. A rectangle here is half open, and a crossing reaches the extreme layers. The translations used below preserve lattice parity.
+
+At $\Kc$ the infinite FK law is unique and self-dual \cite{DST}. A square $[0,s)^2$ has crossing probability $p_s\ge1/2$. Failure forces a transverse dual crossing as in \cite[Lemma~6]{BDC}. Dual sites have opposite parity, and reflection in a midline exchanges the two parities for even $s$. Interchanging the axes preserves parity.
+
+For the numerical constant, work first on compatible large tori and write $p$ for their actual square probability. The construction in \cite[proof of Prop.~8, (2.3)--(2.5)]{BDC} uses two horizontal square crossings and a vertical square crossing starting in a specified half of the second square. One can obtain the latter with probability at least $p/2$ on the left half of one of the horizontal sides. Indeed the two bottom halves cover a vertical crossing, and a half-turn takes bottom right to top left, preserving parity. Start from the better of bottom left and top left, reversing top and bottom throughout the exploration when needed. The horizontal target is unchanged. The vertical seam between columns $s-1$ and $s$ still reflects primal to dual.
+
+For clarity about conditioning, expose the two extremal paths of that construction first. If disjoint, their unexposed connecting region dominates the mixed boundary law in \cite[Lemma~7 and (2.4)]{BDC}, giving conditional connection probability at least $1/(1+q^2)$. Intersecting paths already connect. The outstanding horizontal crossing of the second square is increasing in the unexposed edges. Conditional FKG in the residual FK law permits imposing it without lowering this bound. FKG for the three initial events gives probability at least $p^3/2$ for their intersection. Using the weaker denominator $(1+q)^2$ and taking the torus limit gives probability at least $p_s^3/18\ge1/144$ for the long crossing of a $3s/2$ by $s$ rectangle. Glue three such rectangles at successive shifts $s/2$, using a transverse crossing in each square overlap. The long crossing of a $5s/2$ by $s$ rectangle therefore has probability at least
+\[
+                     1/(4\cdot144^3)>p_*:=2^{-24}.
+\]
+Monotonicity gives this bound in the infinite wired law at $K_+$.
+
+Take the four outer strips of width $s$ in $[-5s/4,5s/4)^2$ in $(u,v)$ coordinates. By planarity the long crossings meet in the four corners. Their union contains a surrounding loop and hence a simple circuit. By FKG, with probability at least $p_*^4$ there is an open circuit in the annulus around $[-s/4,s/4)^2$. The marks in the original lattice are $(-s/8,-s/8)$ and $(0,0)$. In the rotated coordinates they are $(-s/4,0)$ and $(0,0)$, inside the circuit. Indeed lattice vertices on the left edge of the central half-open square are excluded from the strips, and a step cannot skip a layer. The whole circuit is within original maximum distance $2s$ of each mark.
+
+Use just the circuit event now. Explore the outermost surrounding open circuit from outside. Its selection depends on the circuit and its exterior, since the outer envelope of competing circuits is detected by exterior excursions. The interior thus has wired boundary, with no further strip conditioning. Each mark connects to the circuit with conditional probability at least $b(2s)$ by domain comparison. Conditional FKG and the Edwards--Sokal coupling \cite[Lemma~2.5]{Pei} give
+\[
+ p_*^4 b(2s)^2\le D_{s/8}(K_+)\le2(s/8)^{-1/4}.
+\]
+Taking square roots gives $2^{48+7/8}s^{-1/8}$ as an upper bound.
+\end{proof}
+
+\subsection{Collecting the two sides}
+
+\begin{proof}[Proof of Theorem~\ref{squarethm}, given~\eqref{diag}]
+At the upper endpoint take $x\ge y\ge0$ with $1\le x\le2r$. Increase $x$ by one when $x+y$ is odd, obtaining $x'$. By GKS this costs at most $1/\tanh K_+\le4$. The plane $z_1-z_2=(x'-y)/2$ separates the halves in the ordinary nearest-neighbour model. Fold the second site to get
+\[
+ G_{K_+}(x,y)\le4D_{(x'+y)/2}(K_+)\le16x^{-1/4}.
+\]
+The index is between $x/2$ and $2r$, including when $x=2r$ was increased. Summing $8j$ sites per shell gives $\sum_{B_{2r}}G_{K_+}\le 2^9 r^{7/4}$ since $1+128\cdot2^{7/4}<512$. Use~\eqref{tests} at $R=2r$ with Lemma~\ref{wired}. Since $Y/2<r\le Y$,
+\[
+       F_J(h)/h^{16/15}\le(2^{49}2^{1/8}+512)L^{1/8}<2^{51}L^{1/8}.
+\]
+At $K_-$, \eqref{fold} and~\eqref{diag} give $V_r\ge r^{15/4}/32$. In~\eqref{block} the substituted increment $h^2r^{15/4}/64$ is at most one. The logarithm is at least half this increment, giving
+\[
+                 F_J(h)/h^{16/15}\ge 2^{-7-7/4}L^{-7/4}>2^{-9}L^{-7/4}.
+\]
+For $Y<4$, the elementary lower and upper ratios $X^{-7/4}/4$ and $X^{1/8}$ suffice since $X<4L$. The slack on both sides absorbs the temperature error in Lemma~\ref{temp}. Taking $L=1$ proves~\eqref{squarebound}.
+\end{proof}
+
+\paragraph{Where the comparison runs out.}
+For fixed $0<J\le1/16$, $K_+$ is ordered. The upper endpoint in~\eqref{sandwich} divided by $h$ tends to its positive spontaneous magnetization. At $K_-$ the susceptibility $\chi$ is finite by sharpness, and GHS bounds the rise between $h^2/4$ and $\chi h^2/2$. The log interval thus has width $n+O_J(1)$ even if both endpoints are evaluated exactly. This proves the planar assertion of Theorem~\ref{limits}.

@@ -1,0 +1,7 @@
+B: all 7 route comparisons and spin-partition switches PASS
+triangle G0 Gh m gamma tau same same_marked difference
+15/19 235/271 2705/3523 1279/3523 352/66937 3525/5149 21201/66937 400/5149
+B: Bareiss determinants and exact matrix products, N=1..13 PASS
+B: planar and cubic constant inequalities PASS
+B: final prefactor before 203rd root is exactly 2^2414
+B: conditional marked-edge identities PASS for 11664 environments with marked sets

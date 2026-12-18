@@ -1,0 +1,7 @@
+A: planar analytic constant ledger PASS
+A: exact Cauchy determinant and inverse, N=1..13 PASS
+A: mixed-current marked-edge counting PASS
+A: all 7 route comparisons and source switches PASS
+triangle G0 Gh m gamma tau same same_marked difference
+15/19 235/271 2705/3523 1279/3523 352/66937 3525/5149 21201/66937 400/5149
+A: cubic constants, 203 and surrogate bounds PASS
